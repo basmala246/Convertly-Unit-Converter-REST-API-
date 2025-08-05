@@ -1,0 +1,126 @@
+### Test Temperature Conversion
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "temperature",
+  "fromUnit": "Celsius",
+  "toUnit": "Fahrenheit",
+  "value": 100
+}
+
+### 
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "length",
+  "fromUnit": "Meter",
+  "toUnit": "Kilometer",
+  "value": 500
+}
+### 
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "length",
+  "fromUnit": "Meter",
+  "toUnit": "Kilometer",
+  "value": 500
+}
+
+### 
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "weight",
+  "fromUnit": "Gram",
+  "toUnit": "Kilogram",
+  "value": 1000
+}
+
+### 
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "time",
+  "fromUnit": "Minute",
+  "toUnit": "Hour",
+  "value": 90
+}
+
+###
+//test for wrong spelling
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "temperature",
+  "fromUnit": "Kelvinz",
+  "toUnit": "Celsius",
+  "value": 300
+}
+###
+//test for wrong unit
+
+
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "temperature",
+  "fromUnit": "Celsius",
+  "toUnit": "Kilogram",
+  "value": 100
+}
+
+###
+//test for missing value
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "",
+  "fromUnit": "Gram",
+  "toUnit": "Kilogram",
+  "value": 100
+}
+
+### 
+//test for missing value
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "length",
+  "fromUnit": "Meter",
+  "toUnit": "",
+  "value": 500
+}
+
+### 
+//test for negative (gives error)
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "time",
+  "fromUnit": "Minute",
+  "toUnit": "Hour",
+  "value": -90
+}
+###
+//test for negative (no error for temperature)
+POST http://localhost:8090/convert
+Content-Type: application/json
+
+{
+  "category": "temperature",
+  "fromUnit": "celsius",
+  "toUnit": "fahrenheit",
+  "value": -40
+}
+
